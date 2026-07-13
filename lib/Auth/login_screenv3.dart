@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:ict_hub_task3/widgets/build_input_field.dart';
-import 'package:ict_hub_task3/widgets/build_input_field.dart';
-import 'package:ict_hub_task3/widgets/build_social_button.dart';
 import 'package:ict_hub_task3/widgets/build_social_button.dart';
 
 import '../const/colors.dart';
