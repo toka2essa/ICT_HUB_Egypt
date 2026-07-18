@@ -1,26 +1,24 @@
 import 'package:flutter/material.dart';
 
 class BuildinputField extends StatelessWidget {
-  const BuildinputField({super.key, required this.child});
+  final String hintText;
   final Widget child;
+
+  const BuildinputField({
+    super.key,
+    required this.hintText,
+    required this.child,
+  });
 
   @override
   Widget build(BuildContext context) {
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
-          color: const Color(0xFFE5E5E5),
-          borderRadius: BorderRadius.circular(25),
-          boxShadow: [
-      BoxShadow(
-      color: Colors.black.withOpacity(0.1),
-      blurRadius: 6,
-      offset: const Offset(0, 3),
-    ),
-    const BoxShadow(
-    color: Colors.white,
-    blurRadius: 4,
-    offset: Offset(-2, -2))]),
-      child: child,);
-
+        color: isDark ? const Color(0xFF3A3A3A) : Colors.grey[100],
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: child,
+    );
   }
 }

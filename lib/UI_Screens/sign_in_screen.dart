@@ -10,6 +10,8 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>(); // تعريف الـ formKey
+
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSuccess) {
@@ -95,7 +97,6 @@ class SignInScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 24),
-
                             Text(
                               'Sign In',
                               textAlign: TextAlign.center,
@@ -116,61 +117,68 @@ class SignInScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 32),
-
-                            Text(
-                              'Email',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? Colors.white70 : Colors.black,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            BuildinputField(
-                              child: TextField(
-                                controller: cubit.emailController,
-                                style: TextStyle(color: isDark ? Colors.white : Colors.black),
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  contentPadding: EdgeInsets.symmetric(horizontal: 20),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-
-                            Text(
-                              'Password',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? Colors.white70 : Colors.black,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            BuildinputField(
-                              child: TextField(
-                                controller: cubit.passwordController,
-                                obscureText: cubit.isPasswordObscured,
-                                style: TextStyle(color: isDark ? Colors.white : Colors.black),
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                                  suffixIcon: IconButton(
-                                    icon: Icon(
-                                      cubit.isPasswordObscured
-                                          ? Icons.visibility_outlined
-                                          : Icons.visibility_off_outlined,
+                            Form(
+                              key: formKey,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Text(
+                                    'Email',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
                                       color: isDark ? Colors.white70 : Colors.black,
                                     ),
-                                    onPressed: () {
-                                      cubit.togglePasswordVisibility();
-                                    },
                                   ),
-                                ),
+                                  const SizedBox(height: 8),
+                                  BuildinputField(
+                                    hintText: 'enter your email',
+                                    child: TextField(
+                                      controller: cubit.emailController,
+                                      style: TextStyle(color: isDark ? Colors.white : Colors.black),
+                                      decoration: const InputDecoration(
+                                        border: InputBorder.none,
+                                        contentPadding: EdgeInsets.symmetric(horizontal: 20),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  Text(
+                                    'Password',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: isDark ? Colors.white70 : Colors.black,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  BuildinputField(
+                                    hintText: 'enter your password',
+                                    child: TextField(
+                                      controller: cubit.passwordController,
+                                      obscureText: cubit.isPasswordObscured,
+                                      style: TextStyle(color: isDark ? Colors.white : Colors.black),
+                                      decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                                        suffixIcon: IconButton(
+                                          icon: Icon(
+                                            cubit.isPasswordObscured
+                                                ? Icons.visibility_outlined
+                                                : Icons.visibility_off_outlined,
+                                            color: isDark ? Colors.white70 : Colors.black,
+                                          ),
+                                          onPressed: () {
+                                            cubit.togglePasswordVisibility();
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 16),
-
                             Align(
                               alignment: Alignment.centerRight,
                               child: TextButton(
@@ -186,7 +194,6 @@ class SignInScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 24),
-
                             if (state is AuthLoading)
                               const Center(child: CircularProgressIndicator())
                             else
@@ -196,7 +203,7 @@ class SignInScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(30),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFF002B2C).withOpacity(0.3),
+                                      color: const Color(0xFF002B2C).withValues(alpha: 0.3),
                                       blurRadius: 10,
                                       offset: const Offset(0, 5),
                                     )
@@ -204,7 +211,10 @@ class SignInScreen extends StatelessWidget {
                                 ),
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    cubit.signIn();
+                                    if (formKey.currentState!.validate()) {
+                                      cubit.signIn();
+                                     Navigator.pushNamed (context, '/products');
+                                    }
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFF003D3E),
@@ -241,7 +251,6 @@ class SignInScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 24),
-
                             const Row(
                               children: [
                                 Expanded(
@@ -262,7 +271,6 @@ class SignInScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 32),
-
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -288,7 +296,6 @@ class SignInScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 16.0),
                     child: RichText(
